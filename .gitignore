@@ -9,3 +9,4 @@ cmd.txt
 airflow_settings.yaml
 packages.txt
 .astro
+*.csv
