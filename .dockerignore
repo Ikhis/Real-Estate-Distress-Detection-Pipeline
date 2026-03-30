@@ -1,0 +1,17 @@
+astro
+.git
+.env
+airflow_settings.yaml
+logs/
+.venv
+airflow.db
+airflow.cfgt
+venv
+__pycache__
+*.csv
+*.parquet
+*.zip
+*.gz
+data
+bronze
+silver

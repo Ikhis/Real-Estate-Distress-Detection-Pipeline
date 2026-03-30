@@ -1,0 +1,11 @@
+*.tfstate
+*.tfstate.backup
+credentials.txt
+.terraform.*
+.terraform
+cmd.txt
+*.sh
+.env
+airflow_settings.yaml
+packages.txt
+.astro
