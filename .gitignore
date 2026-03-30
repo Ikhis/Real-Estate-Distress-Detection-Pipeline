@@ -5,8 +5,14 @@ credentials.txt
 .terraform
 cmd.txt
 *.sh
+*.parquet
 .env
 airflow_settings.yaml
 packages.txt
 .astro
+urban_logic_requests.csv
+urban_logic_requests_clean.csv
 *.csv
+venv/
+__pycache__/
+.vscode/
