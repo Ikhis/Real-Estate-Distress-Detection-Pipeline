@@ -1,3 +1,26 @@
+"""
+Azure Blob Storage Transformation Script
+
+This script reads cleaned NYC 311 complaint data from the Bronze layer in
+Azure Blob Storage, applies lightweight transformations using Polars, and
+writes the refined dataset to the Silver layer in Parquet format.
+
+Key operations performed:
+- Load Azure Storage credentials from environment variables
+- Read CSV data lazily from Azure Blob Storage
+- Standardize column names to snake_case
+- Drop unnecessary columns from the dataset
+- Write transformed data as a compressed Parquet file to Azure Blob Storage
+
+Output:
+- A cleaned Parquet file stored in the Silver container
+
+Note:
+- The transform() function is designed to be called by an Airflow DAG task.
+- Commented sections are retained as development history and alternative
+  transformation approaches.
+"""
+
 import polars as pl
 import os
 from dotenv import load_dotenv
@@ -10,6 +33,17 @@ storage_options = {
 }
 
 def transform():
+    """
+    Transform cleaned CSV data from Azure Blob Storage and write it to Parquet.
+
+    Reads the cleaned Urban Logic dataset from the Bronze container, renames
+    columns to a standardized lowercase underscore format, removes selected
+    columns that are not required for downstream analysis, and writes the
+    resulting dataset to the Silver container as a Snappy-compressed Parquet file.
+
+    Returns:
+        None
+    """
 
     source_uri = "az://bronze/urban_logic_requests_clean.csv"
     target_uri = "az://silver/urban_logic_requests_clean.parquet"
@@ -39,61 +73,3 @@ def transform():
         storage_options=storage_options,
         compression="snappy"
     )
-
-# if __name__ == "__main__":
-#     transform()
-    
-# print(f'data loaded to {target_uri}')
-
-
-# import polars as pl
-# import os
-# from dotenv import load_dotenv
-
-# load_dotenv()
-
-# storage_options = {
-#     "account_name": "urbanstorageacct",
-#     "account_key": os.getenv('ACCOUNT_KEY'), 
-# }
-
-# # storage_options = {
-# #     "AZURE_STORAGE_ACCOUNT_NAME": "urbanstorageacct",
-# #     "AZURE_STORAGE_ACCOUNT_KEY": os.getenv('ACCOUNT_KEY')
-# # }
-
-# def transform():
-#     source_uri = "az://bronze/urban_logic_requests.csv"
-#     target_uri = 'az://silver/urban_logic_requests.parquet'
-
-#     df = pl.scan_csv(source_uri, storage_options=storage_options)
-
-#     column_mapping = {
-#         "Created Date": "created_date",
-#         "Closed Date": "closed_date",
-#         "Problem (formerly Complaint Type)": "problem",
-#         "Problem Detail (formerly Descriptor)": "problem_detail",
-#         "Location Type": "location_type",
-#         "Incident Address": "incident_address",
-#         "City": "city",
-#         "Borough": "borough",
-#         "Latitude": "latitude",
-#         "Longitude": "longitude"
-#     }
-
-#     # Select and rename in one step
-#     df_refined = df.select([
-#         pl.col(old).alias(new) for old, new in column_mapping.items()
-#     ])
-
-   
-
-#     # cleaned_lf = selected_df.rename(lambda col: col.lower().replace(" ", "_"))
-
-#     df_refined.sink_parquet(
-#             target_uri, 
-#             storage_options=storage_options,
-#             compression="snappy"
-#         )
-
-#     print(f'data loaded to {target_uri}')

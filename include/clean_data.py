@@ -1,3 +1,19 @@
+"""
+Data Cleaning Script for Urban Logic Dataset
+
+This script reads raw NYC 311 complaint data from a CSV file,
+standardizes column names, aligns them with the PostgreSQL schema,
+and exports a cleaned version of the dataset.
+
+Key operations performed:
+- Normalize column names (strip, lowercase, replace spaces with underscores)
+- Rename specific columns to match database schema
+- Export cleaned data to a new CSV file with safe quoting
+
+Output:
+- A cleaned CSV file ready for ingestion into downstream systems
+"""
+
 import pandas as pd
 import csv
 
